@@ -1,0 +1,429 @@
+/* Home: a desktop wallpaper for Plash. One screen, no scrolling, nothing that needs a mouse. */
+
+:root {
+  --ink: #160b2b;
+  --cream: #fff4e3;
+  --pink: #ff4f9a;
+  --orange: #ff6b2c;
+  --ball: #e4ff3a;
+  --ball-deep: #c9e600;
+  --sky: #00a6ff;
+  --sun: #ffb800;
+  --lcd: #b7cc98;
+  --lcd-ink: #1c2a10;
+
+  /* Room left for the menu bar, Dock and desktop icons. Override with ?top= ?right= ?bottom= ?left= */
+  --safe-top: 64px;
+  --safe-right: 200px;
+  --safe-bottom: 112px;
+  --safe-left: 64px;
+
+  /* Background, swapped by time of day (see body[data-period]) */
+  --bg: #2a1fd6;
+  --blob1: #ff4f9a;
+  --blob2: #00c8ff;
+  --blob3: #7a5cff;
+
+  --line: 0.19rem solid var(--ink);
+  --shadow: 0.45rem 0.45rem 0 var(--ink);
+  --display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+
+  font-size: min(1.02vw, 1.8vh);
+}
+
+body[data-period="dawn"]  { --bg: #3b1fa8; --blob1: #ff7a59; --blob2: #ffc94d; --blob3: #ff4f9a; }
+body[data-period="day"]   { --bg: #2a1fd6; --blob1: #ff4f9a; --blob2: #00c8ff; --blob3: #7a5cff; }
+body[data-period="dusk"]  { --bg: #3a128f; --blob1: #ff6b2c; --blob2: #ff4f9a; --blob3: #ffb000; }
+body[data-period="night"] { --bg: #160c42; --blob1: #6a3bff; --blob2: #ff2f8e; --blob3: #0ea597; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  color: var(--cream);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(65vmax 65vmax at 0% 110%, var(--blob1), transparent 62%),
+    radial-gradient(55vmax 55vmax at 100% -10%, var(--blob2), transparent 60%),
+    radial-gradient(45vmax 45vmax at 62% 58%, var(--blob3), transparent 66%),
+    var(--bg);
+  transition: background-color 2s;
+}
+
+/* Static film grain so the gradients feel printed, not digital */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+p, h1, h2, h3, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+.wall {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3.8rem;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  /* On very wide screens keep the content a readable width and leave the rest of the wallpaper empty */
+  padding-right: max(var(--safe-right), calc(100vw - var(--safe-left) - 96rem));
+}
+
+/* ---------- Left: time, date, weather ---------- */
+
+.now {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.spark { width: 1.1rem; height: 1.1rem; fill: var(--ball); }
+
+.clock {
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
+  font-size: 11rem;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  margin: 1.6rem 0 1.8rem -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+  text-shadow: 0.055em 0.055em 0 var(--pink);
+  white-space: nowrap;
+}
+
+.clock .ampm {
+  font-size: 0.28em;
+  letter-spacing: 0;
+  margin-left: 0.15em;
+  text-shadow: 0.12em 0.12em 0 var(--pink);
+}
+
+.date {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 2.6rem;
+}
+
+#weekday { color: var(--ball); }
+
+.weather {
+  align-self: flex-start;
+  width: min(100%, 34rem);
+  background: var(--cream);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: 1.6rem;
+  box-shadow: var(--shadow);
+  padding: 1.3rem 1.5rem 1.2rem;
+}
+
+.wx-main {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.wx-icon { width: 4.6rem; height: 4.6rem; }
+.wx-icon svg, .wx-hours svg { display: block; width: 100%; height: 100%; }
+
+.wx-temp {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 4.4rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.wx-cond { font-weight: 700; font-size: 1.35rem; line-height: 1.15; }
+.wx-range { font-size: 1.05rem; margin-top: 0.25rem; opacity: 0.8; }
+
+.wx-hours {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 0.13rem dashed rgba(22, 11, 43, 0.3);
+  text-align: center;
+}
+
+.wx-hours li { display: grid; justify-items: center; gap: 0.2rem; font-size: 0.95rem; }
+.wx-hours .h { font-weight: 600; opacity: 0.7; }
+.wx-hours .i { width: 2.2rem; height: 2.2rem; }
+.wx-hours .t { font-family: var(--display); font-weight: 800; font-size: 1.2rem; }
+.wx-hours .r { font-size: 0.8rem; font-weight: 700; color: #0072b8; min-height: 1em; }
+
+.wx-sun { margin-top: 0.8rem; font-size: 0.95rem; font-weight: 600; opacity: 0.75; }
+
+.weather:not([data-state="ready"]) :is(.wx-icon, .wx-temp, .wx-hours, .wx-sun) { display: none; }
+.weather:not([data-state="ready"]) .wx-main { grid-template-columns: 1fr; }
+
+/* ---------- Right: project cards ---------- */
+
+.projects {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.9rem;
+  min-height: 0;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--c);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: 1.8rem;
+  box-shadow: var(--shadow);
+  padding: 1.35rem 1.7rem 1.45rem;
+}
+
+.card > * { position: relative; }
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.eyebrow {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.card h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
+  font-size: 3.1rem;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin-top: 0.15rem;
+}
+
+.lede { font-size: 1.15rem; font-weight: 600; margin: 0.4rem 0 1rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.chips li {
+  border: 0.14rem solid var(--ink);
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  background: rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+
+.chips.small li { font-size: 0.85rem; padding: 0.18rem 0.62rem; }
+
+/* OrderTrack */
+
+.ot { --c: var(--orange); }
+
+.ot-mark {
+  width: 3.6rem;
+  height: 3.6rem;
+  flex: none;
+  fill: var(--cream);
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ot-mark circle { fill: var(--ball); }
+
+.biz {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.biz-tile {
+  position: relative;
+  border: var(--line);
+  border-radius: 1.1rem;
+  padding: 0.85rem 1rem 0.95rem;
+}
+
+.biz-tile h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.biz-tile p { font-weight: 600; font-size: 1rem; margin-top: 0.35rem; }
+
+/* Chameleon shells change colour, so the tile does too */
+.cham {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.55), transparent 35%),
+    conic-gradient(from 210deg at 70% 110%, #ff4f9a, #9b7bff, #34d8ff, #3dffb2, #e4ff3a, #ffb000, #ff4f9a);
+}
+
+/* Hackulator: calculator display */
+.hack {
+  background: var(--lcd);
+  color: var(--lcd-ink);
+  box-shadow: inset 0 0 0 0.35rem rgba(28, 42, 16, 0.12);
+}
+.hack h3 { font-family: "Space Mono", ui-monospace, monospace; font-size: 1.45rem; letter-spacing: -0.03em; }
+
+.lcd {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.9rem;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  padding: 0.1rem 0.45rem;
+  background: var(--lcd-ink);
+  color: var(--lcd);
+  border-radius: 0.3rem;
+}
+
+/* TennisTVBot */
+
+.tv { --c: var(--ball); }
+
+.court {
+  position: absolute;
+  right: -3rem;
+  bottom: -2.5rem;
+  width: 30rem;
+  transform: rotate(-12deg);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  opacity: 0.09;
+}
+
+.ball { width: 3.6rem; height: 3.6rem; flex: none; }
+.ball circle { fill: var(--ball-deep); stroke: var(--ink); stroke-width: 3; }
+.ball path { fill: none; stroke: var(--cream); stroke-width: 3.2; stroke-linecap: round; }
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0;
+  margin-bottom: 1.1rem;
+}
+
+.steps li {
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--ink);
+  color: var(--ball);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  white-space: nowrap;
+}
+
+.steps li + li { position: relative; margin-left: 1.15rem; }
+.steps li + li::after {
+  content: "";
+  position: absolute;
+  left: -0.85rem;
+  top: 50%;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-top: 0.19rem solid var(--ink);
+  border-right: 0.19rem solid var(--ink);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.tv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.5rem;
+}
+
+.sched { display: grid; align-content: start; gap: 0.15rem; }
+
+.sched div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  padding: 0.24rem 0;
+  border-bottom: 0.13rem dashed rgba(22, 11, 43, 0.28);
+}
+
+.sched div:last-child { border-bottom: 0; }
+.sched dt { flex: 1; }
+.sched dd {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 0.13rem solid var(--ink);
+  border-radius: 999px;
+  padding: 0.08rem 0.55rem;
+}
+
+.mini {
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+.note { margin-top: 0.5rem; font-weight: 700; font-size: 0.95rem; }
+
+/* ---------- Opened on a phone or a narrow window: stack and scroll ---------- */
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  :root { font-size: 14px; }
+  html, body { height: auto; }
+  body { overflow: auto; min-height: 100vh; }
+  .wall {
+    height: auto;
+    min-height: 100vh;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 2rem 16px 3rem;
+  }
+  .clock { font-size: 7rem; }
+  .biz, .tv-grid { grid-template-columns: minmax(0, 1fr); }
+  .card h2 { font-size: 2.6rem; }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <title>Home</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=Space+Mono:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-period="day">
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="wall">
+    <section class="now" aria-label="Time and weather">
+      <p class="kicker"><span id="greeting">Hello</span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.8 4.6 10.9 12 12-7.4 1.1-11.1 5.2-12 12-.9-6.8-4.6-10.9-12-12C7.4 10.9 11.1 6.8 12 0z"/></svg><span id="place">London</span></p>
+      <h1 class="clock"><time id="clock">--:--</time></h1>
+      <p class="date"><span id="weekday">&nbsp;</span> <span id="day">&nbsp;</span></p>
+
+      <div class="weather" id="weather" data-state="loading">
+        <div class="wx-main">
+          <div class="wx-icon" id="wx-icon"></div>
+          <p class="wx-temp" id="wx-temp">--°</p>
+          <div class="wx-text">
+            <p class="wx-cond" id="wx-cond">Checking the sky…</p>
+            <p class="wx-range" id="wx-range"></p>
+          </div>
+        </div>
+        <ol class="wx-hours" id="wx-hours"></ol>
+        <p class="wx-sun" id="wx-sun"></p>
+      </div>
+    </section>
+
+    <section class="projects" aria-label="Projects">
+      <article class="card ot">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">Mac app</p>
+            <h2>OrderTrack</h2>
+          </div>
+          <svg class="ot-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="6" y="9" width="36" height="32" rx="6"/>
+            <path d="M6 18h36M15 5v8M33 5v8M14 27h8M14 33h14"/>
+            <circle cx="34" cy="31" r="5"/>
+          </svg>
+        </header>
+        <p class="lede">Every order for both businesses, in one app.</p>
+
+        <div class="biz">
+          <div class="biz-tile cham">
+            <h3>Chameleon</h3>
+            <p>Custom PS5 controller shells</p>
+          </div>
+          <div class="biz-tile hack">
+            <h3>Hackulator</h3>
+            <p>Calculators hacked to play games</p>
+            <span class="lcd" aria-hidden="true">&#9654; PLAY</span>
+          </div>
+        </div>
+
+        <ul class="chips">
+          <li>Board view</li>
+          <li>Invoices</li>
+          <li>Finance plans</li>
+          <li>Stock &amp; profit</li>
+          <li>Ship-by dates</li>
+          <li>iMessage orders</li>
+        </ul>
+      </article>
+
+      <article class="card tv">
+        <svg class="court" viewBox="0 0 360 200" aria-hidden="true">
+          <rect x="10" y="10" width="340" height="180"/>
+          <path d="M10 32h340M10 168h340M90 32v136M270 32v136M90 100h180M180 10v180"/>
+        </svg>
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">Autopilot bot</p>
+            <h2>TennisTVBot</h2>
+          </div>
+          <svg class="ball" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="19"/>
+            <path d="M8.5 13c7 4 9.5 14 5 25M39.5 13c-7 4-9.5 14-5 25"/>
+          </svg>
+        </header>
+        <p class="lede">Plays every Tennis TV prediction game by itself.</p>
+
+        <ol class="steps">
+          <li>Log in</li>
+          <li>Find games</li>
+          <li>Join</li>
+          <li>Predict</li>
+          <li>Submit</li>
+          <li>Verify</li>
+        </ol>
+
+        <div class="tv-grid">
+          <dl class="sched">
+            <div><dt>Tennis TV picks</dt><dd>Hourly</dd></div>
+            <div><dt>Superbru picks</dt><dd>Hourly</dd></div>
+            <div><dt>Free game scout</dt><dd>Daily</dd></div>
+            <div><dt>Player roster</dt><dd>Mondays</dd></div>
+          </dl>
+          <div class="engine">
+            <p class="mini">What each pick weighs</p>
+            <ul class="chips small">
+              <li>Ranking</li>
+              <li>Surface</li>
+              <li>Form</li>
+              <li>H2H</li>
+              <li>Serve</li>
+              <li>Fatigue</li>
+              <li>Injuries</li>
+              <li>Momentum</li>
+            </ul>
+            <p class="note">No Elo. Every pick explains itself.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
